@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访问验证 · 采购域 AI 原生 · CHQ</title>
+<meta name="author" content="chenhongqiang, CHQ Company">
+<meta name="theme-color" content="#05070E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05070E}
+body{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+color:#E8E3D6;-webkit-font-smoothing:antialiased;
+display:flex;align-items:center;justify-content:center}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.neb{position:fixed;inset:0;z-index:1;pointer-events:none;
+background:
+radial-gradient(58% 48% at 22% 18%,rgba(168,131,75,.16),transparent 62%),
+radial-gradient(52% 44% at 82% 78%,rgba(64,110,140,.18),transparent 64%),
+radial-gradient(70% 60% at 50% 50%,rgba(10,16,28,.10),rgba(4,6,12,.86) 78%)}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+box-shadow:inset 0 0 220px 60px rgba(2,4,9,.9)}
+.wrap{position:relative;z-index:2;width:100%;max-width:452px;padding:0 22px;
+perspective:1000px}
+.card{position:relative;border:1px solid rgba(200,170,110,.22);
+background:linear-gradient(158deg,rgba(255,255,255,.07),rgba(255,255,255,.022) 42%,rgba(255,255,255,.045));
+-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+border-radius:2px;padding:40px 36px 30px;
+box-shadow:0 30px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset,
+0 1px 0 rgba(255,255,255,.10) inset;
+transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+background:linear-gradient(90deg,transparent,rgba(201,167,110,.75),transparent)}
+.mark{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;
+color:rgba(201,167,110,.9);text-transform:uppercase}
+.mark i{display:block;width:22px;height:1px;background:rgba(201,167,110,.6)}
+h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:31px;line-height:1.24;
+letter-spacing:.01em;margin:16px 0 0;color:#F4EFE2}
+h1 em{font-style:normal;color:#C9A76E}
+.sub{margin-top:9px;font-size:12.5px;line-height:1.7;color:rgba(232,227,214,.56)}
+.rule{height:1px;margin:24px 0 22px;
+background:linear-gradient(90deg,rgba(201,167,110,.5),rgba(201,167,110,.08),transparent)}
+label{display:block;font-size:10.5px;letter-spacing:.2em;color:rgba(232,227,214,.44);margin-bottom:8px}
+.fld{position:relative;margin-bottom:18px}
+input{width:100%;height:46px;padding:0 14px;font-size:14.5px;letter-spacing:.02em;
+color:#F4EFE2;background:rgba(255,255,255,.045);border:1px solid rgba(232,227,214,.14);
+border-radius:1px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s;
+font-family:inherit}
+input::placeholder{color:rgba(232,227,214,.28)}
+input:focus{border-color:rgba(201,167,110,.62);background:rgba(255,255,255,.07);
+box-shadow:0 0 0 3px rgba(168,131,75,.10)}
+#pwd{letter-spacing:.22em;padding-right:66px}
+#pwd::placeholder{letter-spacing:.02em}
+.eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+font-size:10.5px;letter-spacing:.14em;color:rgba(232,227,214,.42);cursor:pointer;
+user-select:none;padding:6px 4px}
+.eye:hover{color:rgba(201,167,110,.95)}
+.btn{width:100%;height:47px;margin-top:6px;border:1px solid rgba(201,167,110,.55);
+background:linear-gradient(180deg,rgba(201,167,110,.20),rgba(168,131,75,.12));
+color:#F4EFE2;font-size:14px;letter-spacing:.22em;cursor:pointer;border-radius:1px;
+font-family:inherit;transition:background .22s,border-color .22s,transform .12s}
+.btn:hover{background:linear-gradient(180deg,rgba(201,167,110,.32),rgba(168,131,75,.20));
+border-color:rgba(201,167,110,.9)}
+.btn:active{transform:translateY(1px)}
+.msg{min-height:18px;margin-top:13px;font-size:11.5px;letter-spacing:.04em;color:#D98A6A;
+opacity:0;transition:opacity .2s}
+.msg.on{opacity:1}
+.shake{animation:shk .34s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}
+30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(232,227,214,.09);
+font-size:10.5px;line-height:1.85;color:rgba(232,227,214,.34);letter-spacing:.03em}
+.foot b{font-weight:400;color:rgba(201,167,110,.78)}
+.cr{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:16px 20px calc(16px + env(safe-area-inset-bottom));
+display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
+.cr span{white-space:nowrap}
+@media (max-width:520px){ html,body{height:auto} body{display:block;padding:8vh 0 28px;overflow:auto} .wrap{padding:0 14px;max-width:100%} .card{padding:26px 20px 22px} h1{font-size:23px;line-height:1.34} .sub{font-size:11.5px;line-height:1.6} .cr{position:static;margin:18px 0 0;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center} .cr span{white-space:normal} }
+</style></head>
+<body>
+<canvas id="sky"></canvas>
+<div class="neb"></div>
+<div class="vig"></div>
+
+<div class="wrap">
+  <form class="card" id="card" autocomplete="off">
+    <div class="mark"><i></i>CHQ ｜ 受邀访问</div>
+    <h1>采购域 <em>AI</em> 原生<br>作战全书与证据仓库</h1>
+    <div class="sub">正文 46 页 · 附页 19 页</div><div class="sub" style="margin-top:5px">本文档仅向受邀方开放，请凭口令进入</div>
+    <div class="rule"></div>
+
+    <label for="user">用户名 / USERNAME</label>
+    <div class="fld"><input id="user" name="user" type="text" value="chenhongqiang" spellcheck="false"></div>
+
+    <label for="pwd">口令 / PASSPHRASE</label>
+    <div class="fld">
+      <input id="pwd" name="pwd" type="password" value="chenhongqiang 666888" spellcheck="false">
+      <span class="eye" id="eye">显示</span>
+    </div>
+
+    <button class="btn" type="submit">进　入</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="foot">
+      <b>© 2026 CHQ Company</b>　作者 chenhongqiang　保留所有权利<br>
+      内容核验时间 2026-12-06　｜　未经书面许可，不得复制、转发或对外引用
+    </div>
+  </form>
+</div>
+
+<div class="cr">
+  <span>© 2026 CHQ Company · All rights reserved.</span>
+  <span>Author: chenhongqiang</span>
+</div>
+
+<script>
+(function(){
+  /* ---------- 星空粒子 3D ---------- */
+  var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1, cx = 0, cy = 0;
+  var stars = [], N = 0, speed = 1.05, mx = 0, my = 0, tx = 0, ty = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cx = W / 2; cy = H / 2;
+    N = W < 640 ? 190 : (W < 1200 ? 280 : 380);
+    seed();
+  }
+  function seed(){
+    stars = [];
+    for (var i = 0; i < N; i++) stars.push(ns(Math.random() * 1500 + 120));
+  }
+  function ns(z){
+    var a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), .62) * 1500;
+    return {
+      x: Math.cos(a) * r, y: Math.sin(a) * r * .82, z: z,
+      g: Math.random() < .12,
+      b: .45 + Math.random() * .55
+    };
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    mx += (tx - mx) * .045; my += (ty - my) * .045;
+    var F = 460;
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      s.z -= speed;
+      if (s.z < 60){ var n = ns(1560); s.x = n.x; s.y = n.y; s.z = n.z; s.g = n.g; s.b = n.b; }
+      var k = F / s.z;
+      var px = cx + s.x * k + mx * (900 / s.z);
+      var py = cy + s.y * k + my * (900 / s.z);
+      if (px < -60 || px > W + 60 || py < -60 || py > H + 60) continue;
+      var dep = 1 - Math.min(s.z / 1600, 1);
+      var size = .5 + dep * dep * 2.4;
+      var al = Math.min(.22 + dep * 1.3, 1) * s.b;
+      var col = s.g ? '201,167,110' : '226,236,255';
+      /* 拖尾 */
+      var k2 = F / (s.z + speed * 30);
+      var qx = cx + s.x * k2 + mx * (900 / (s.z + speed * 30));
+      var qy = cy + s.y * k2 + my * (900 / (s.z + speed * 30));
+      var gr = ctx.createLinearGradient(px, py, qx, qy);
+      gr.addColorStop(0, 'rgba(' + col + ',' + al + ')');
+      gr.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.strokeStyle = gr; ctx.lineWidth = Math.max(size * .8, .4);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
+      /* 星点 */
+      ctx.fillStyle = 'rgba(' + col + ',' + al + ')';
+      ctx.beginPath(); ctx.arc(px, py, size * .72, 0, 6.2832); ctx.fill();
+      if (dep > .86){
+        ctx.fillStyle = 'rgba(' + col + ',' + (al * .16) + ')';
+        ctx.beginPath(); ctx.arc(px, py, size * 3.4, 0, 6.2832); ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  var raf = null;
+  function start(){ if (!raf && !reduce) raf = requestAnimationFrame(draw); }
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = null; } }
+
+  window.addEventListener('resize', resize, {passive:true});
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  window.addEventListener('mousemove', function(e){
+    tx = (e.clientX - window.innerWidth / 2) / window.innerWidth * 46;
+    ty = (e.clientY - window.innerHeight / 2) / window.innerHeight * 46;
+    var card = document.getElementById('card');
+    if (window.innerWidth > 820){
+      var rx = (e.clientY / window.innerHeight - .5) * -3.4;
+      var ry = (e.clientX / window.innerWidth - .5) * 4.2;
+      card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    }
+  }, {passive:true});
+  window.addEventListener('touchmove', function(e){
+    if (!e.touches[0]) return;
+    tx = (e.touches[0].clientX - window.innerWidth / 2) / window.innerWidth * 34;
+    ty = (e.touches[0].clientY - window.innerHeight / 2) / window.innerHeight * 34;
+  }, {passive:true});
+
+  resize();
+  if (reduce){ /* 静态星空：画一帧 */ draw(); stop(); } else { start(); }
+
+  /* ---------- 校验 ---------- */
+  var U = 'chenhongqiang', P = 'chenhongqiang666888';
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  var KEY = 'chq_v1_ok';
+  var msg = document.getElementById('msg'), card = document.getElementById('card');
+  function fail(t){
+    msg.textContent = t; msg.classList.add('on');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+  document.getElementById('card').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = norm(document.getElementById('user').value);
+    var p = norm(document.getElementById('pwd').value);
+    if (!u || !p){ fail('请填写用户名与口令'); return; }
+    if (u !== U || p !== P){ fail('用户名或口令不正确'); return; }
+    msg.textContent = ''; msg.classList.remove('on');
+    try { localStorage.setItem(KEY, '1'); } catch (err) {}
+    try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
+    location.replace('index.html');
+  });
+  document.getElementById('eye').addEventListener('click', function(){
+    var i = document.getElementById('pwd');
+    var show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    this.textContent = show ? '隐藏' : '显示';
+  });
+})();
+</script>
+</body></html>
