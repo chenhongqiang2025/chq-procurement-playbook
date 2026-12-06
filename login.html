@@ -117,7 +117,7 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
   /* ---------- 星空粒子 3D ---------- */
   var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
   var W = 0, H = 0, DPR = 1, cx = 0, cy = 0;
-  var stars = [], N = 0, speed = 1.05, mx = 0, my = 0, tx = 0, ty = 0;
+  var stars = [], N = 0, speed = 1.05, mx = 0, my = 0, tx = 0, ty = 0, dust = [];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize(){
@@ -127,8 +127,15 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx = W / 2; cy = H / 2;
-    N = W < 640 ? 190 : (W < 1200 ? 280 : 380);
+    N = W < 640 ? 380 : (W < 1200 ? 560 : 780);
     seed();
+    dust = [];
+    for (var i = 0; i < 260; i++) dust.push({
+      x: Math.random(), y: Math.random(),
+      r: .35 + Math.random() * 1.15,
+      a: .10 + Math.random() * .30,
+      g: Math.random() < .18
+    });
   }
   function seed(){
     stars = [];
@@ -145,6 +152,13 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
   function draw(){
     ctx.clearRect(0, 0, W, H);
     mx += (tx - mx) * .045; my += (ty - my) * .045;
+    /* 远景静态星尘：提供纵深与层次 */
+    for (var d = 0; d < dust.length; d++){
+      var u = dust[d];
+      var dpx = u.x * W + mx * 1.7, dpy = u.y * H + my * 1.7;
+      ctx.fillStyle = 'rgba(' + (u.g ? '201,167,110' : '214,226,246') + ',' + u.a + ')';
+      ctx.beginPath(); ctx.arc(dpx, dpy, u.r, 0, 6.2832); ctx.fill();
+    }
     var F = 460;
     for (var i = 0; i < stars.length; i++){
       var s = stars[i];
@@ -155,8 +169,8 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
       var py = cy + s.y * k + my * (900 / s.z);
       if (px < -60 || px > W + 60 || py < -60 || py > H + 60) continue;
       var dep = 1 - Math.min(s.z / 1600, 1);
-      var size = .5 + dep * dep * 2.4;
-      var al = Math.min(.22 + dep * 1.3, 1) * s.b;
+      var size = .55 + dep * dep * 2.7;
+      var al = Math.min(.28 + dep * 1.42, 1) * s.b;
       var col = s.g ? '201,167,110' : '226,236,255';
       /* 拖尾 */
       var k2 = F / (s.z + speed * 30);
