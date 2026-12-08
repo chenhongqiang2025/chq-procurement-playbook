@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>访问验证 · 采购域 AI 原生 · CHQ</title>
-<meta name="author" content="chenhongqiang, CHQ Company">
+<meta name="author" content="CHQ Company">
 <meta name="theme-color" content="#05070E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -89,11 +89,11 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
     <div class="rule"></div>
 
     <label for="user">用户名 / USERNAME</label>
-    <div class="fld"><input id="user" name="user" type="text" value="chenhongqiang" spellcheck="false"></div>
+    <div class="fld"><input id="user" name="user" type="text" value="" spellcheck="false"></div>
 
     <label for="pwd">口令 / PASSPHRASE</label>
     <div class="fld">
-      <input id="pwd" name="pwd" type="password" value="chenhongqiang 666888" spellcheck="false">
+      <input id="pwd" name="pwd" type="password" value="" spellcheck="false">
       <span class="eye" id="eye">显示</span>
     </div>
 
@@ -101,7 +101,7 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
     <div class="msg" id="msg"></div>
 
     <div class="foot">
-      <b>© 2026 CHQ Company</b>　作者 chenhongqiang　保留所有权利<br>
+      <b>© 2026 CHQ Company</b>　作者 CHQ　保留所有权利<br>
       内容核验时间 2026-12-06　｜　未经书面许可，不得复制、转发或对外引用
     </div>
   </form>
@@ -109,7 +109,7 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
 
 <div class="cr">
   <span>© 2026 CHQ Company · All rights reserved.</span>
-  <span>Author: chenhongqiang</span>
+  <span>Author: CHQ</span>
 </div>
 
 <script>
@@ -217,7 +217,7 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
   if (reduce){ /* 静态星空：画一帧 */ draw(); stop(); } else { start(); }
 
   /* ---------- 校验 ---------- */
-  var U = 'chenhongqiang', P = '123456', P2 = 'chenhongqiang666888';
+  var U = 'chq', P = 'CHQ123456';
   function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
   var KEY = 'chq_v1_ok';
   var msg = document.getElementById('msg'), card = document.getElementById('card');
@@ -232,7 +232,7 @@ font-size:10.5px;letter-spacing:.06em;color:rgba(232,227,214,.30)}
     var u = norm(document.getElementById('user').value);
     var p = norm(document.getElementById('pwd').value);
     if (!u || !p){ fail('请填写用户名与口令'); return; }
-    if (u !== U || (p !== P && p !== P2)){ fail('用户名或口令不正确'); return; }
+    if (u !== U || p !== P){ fail('用户名或口令不正确'); return; }
     msg.textContent = ''; msg.classList.remove('on');
     try { localStorage.setItem(KEY, '1'); } catch (err) {}
     try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
