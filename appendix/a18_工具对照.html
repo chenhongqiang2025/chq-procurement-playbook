@@ -48,7 +48,7 @@ color:#8A5A1E;margin-right:6px;vertical-align:1px}
 .tb18 th{font-size:9.2px;color:#8C9188;font-weight:400;letter-spacing:.08em;text-align:left;padding:0 8px 6px;border-bottom:1px solid #C9C1AC}
 .tb18 td{padding:10px 9px;border-bottom:1px solid #EDE7D8;font-size:10.1px;line-height:1.62;color:#3B4740;vertical-align:top}
 .tb18 td.k{color:#16211B;font-weight:600}
-.tb18 td.ibm{color:#2E4A3A}
+.tb18 td.chq-col{color:#2E4A3A}
 .tb18 td.os{color:#3B4740}
 .tb18 td.os b{color:#16211B}
 .tb18 td.c{color:#8A5A1E;font-size:9.4px}
@@ -71,14 +71,14 @@ color:#8A5A1E;margin-right:6px;vertical-align:1px}
 <div class="bd a" style="animation-delay:.22s;top:264px"><div class="g18">
 <table class="tb18">
 <tr><th style="width:15%">要的能力</th><th style="width:19%">合作方那边的对应物</th><th style="width:30%">开源等价物（许可证）</th><th style="width:22%">另一条路（国内/商用）</th><th style="width:14%">换掉要多久</th></tr>
-<tr><td class="k">MCP 网关 / 工具接入</td><td class="ibm">CorpEdge 内置</td><td class="os"><b>ContextForge</b>（Apache-2.0，合作方开源的）：把 MCP、A2A、REST、gRPC 联邦到单一端点，支持 40+ 插件与 OpenTelemetry</td><td>Coze Studio（Apache-2.0）/ Bisheng（Apache-2.0）</td><td class="c">约 2 周</td></tr>
-<tr><td class="k">Agent 编排</td><td class="ibm">同上（编排层）</td><td class="os"><b>LangGraph</b>（MIT）：有状态、可中断、可人工介入；纯链式框架做不到"停下等人签字"</td><td>Camunda 8 / n8n / Dify</td><td class="c">约 2 周</td></tr>
-<tr class="hi"><td class="k">本体与知识图谱</td><td class="ibm"><b>SemanticWorks</b></td><td class="os"><b>OpenSPG</b>（Apache-2.0，蚂蚁 + OpenKG）：SPG 融合 LPG 的结构性与 RDF 的语义性，配 KAG 做本体与 LLM 双向增强</td><td>Apache HugeGraph / Neo4j LLM Graph Builder / 海乂知 PlantData（全栈信创）</td><td class="c">3–4 周</td></tr>
-<tr><td class="k">文档转图谱</td><td class="ibm">SemanticWorks 内置</td><td class="os"><b>LightRAG</b>（MIT）/ <b>GraphRAG</b>（MIT）：向量索引 + 图谱索引双路召回</td><td>Neo4j LLM Graph Builder（可配 schema）</td><td class="c">约 2 周</td></tr>
-<tr class="hi"><td class="k">从文档提取流程</td><td class="ibm"><b>FlowWorks</b></td><td class="os"><b>ProMoAI</b>（开源）：LLM 读文本生成 POWL / BPMN，还能迭代反馈——功能上最接近 FlowWorks 那一步</td><td>望繁信「数字北极星」（内测）/ 凡得 PROCESS X（支持信创私有化）</td><td class="c">约 4 周</td></tr>
-<tr><td class="k">流程挖掘（看日志）</td><td class="ibm">FlowTrace（<b>与 FlowWorks 不是同一产品</b>）</td><td class="os"><b>PM4Py</b>（183 项能力，含 LLM 集成）：从日志挖掘，<b>不处理文档</b></td><td>Celonis / Signavio / UiPath</td><td class="c">约 2 周</td></tr>
-<tr><td class="k">留痕与可观测</td><td class="ibm">—（非 合作方专有）</td><td class="os"><b>Langfuse</b>（MIT 核心）：记录调用链、成本、人工动作</td><td>Arize Phoenix / OpenTelemetry 自建</td><td class="c">约 1 周</td></tr>
-<tr><td class="k">模型</td><td class="ibm">CoreStack（模型底座）/ 第三方</td><td class="os"><b>DeepSeek</b>（可私有化）/ <b>Qwen</b> / <b>GLM</b>；经 LiteLLM 统一接口，换模型不改业务代码</td><td>客户已有的模型服务</td><td class="c">约 1 周</td></tr>
+<tr><td class="k">MCP 网关 / 工具接入</td><td class="chq-col">CorpEdge 内置</td><td class="os"><b>Context Forge</b>（Apache-2.0，合作方开源的）：把 MCP、A2A、REST、gRPC 联邦到单一端点，支持 40+ 插件与 OpenTelemetry</td><td>Coze Studio（Apache-2.0）/ Bisheng（Apache-2.0）</td><td class="c">约 2 周</td></tr>
+<tr><td class="k">Agent 编排</td><td class="chq-col">同上（编排层）</td><td class="os"><b>LangGraph</b>（MIT）：有状态、可中断、可人工介入；纯链式框架做不到"停下等人签字"</td><td>Camunda 8 / n8n / Dify</td><td class="c">约 2 周</td></tr>
+<tr class="hi"><td class="k">本体与知识图谱</td><td class="chq-col"><b>SemanticWorks</b></td><td class="os"><b>OpenSPG</b>（Apache-2.0，蚂蚁 + OpenKG）：SPG 融合 LPG 的结构性与 RDF 的语义性，配 KAG 做本体与 LLM 双向增强</td><td>Apache HugeGraph / Neo4j LLM Graph Builder / 海乂知 PlantData（全栈信创）</td><td class="c">3–4 周</td></tr>
+<tr><td class="k">文档转图谱</td><td class="chq-col">SemanticWorks 内置</td><td class="os"><b>LightRAG</b>（MIT）/ <b>GraphRAG</b>（MIT）：向量索引 + 图谱索引双路召回</td><td>Neo4j LLM Graph Builder（可配 schema）</td><td class="c">约 2 周</td></tr>
+<tr class="hi"><td class="k">从文档提取流程</td><td class="chq-col"><b>FlowWorks</b></td><td class="os"><b>ProMoAI</b>（开源）：LLM 读文本生成 POWL / BPMN，还能迭代反馈——功能上最接近 FlowWorks 那一步</td><td>望繁信「数字北极星」（内测）/ 凡得 PROCESS X（支持信创私有化）</td><td class="c">约 4 周</td></tr>
+<tr><td class="k">流程挖掘（看日志）</td><td class="chq-col">FlowTrace（<b>与 FlowWorks 不是同一产品</b>）</td><td class="os"><b>PM4Py</b>（183 项能力，含 LLM 集成）：从日志挖掘，<b>不处理文档</b></td><td>Celonis / Signavio / UiPath</td><td class="c">约 2 周</td></tr>
+<tr><td class="k">留痕与可观测</td><td class="chq-col">—（非 合作方专有）</td><td class="os"><b>Langfuse</b>（MIT 核心）：记录调用链、成本、人工动作</td><td>Arize Phoenix / OpenTelemetry 自建</td><td class="c">约 1 周</td></tr>
+<tr><td class="k">模型</td><td class="chq-col">CoreStack（模型底座）/ 第三方</td><td class="os"><b>DeepSeek</b>（可私有化）/ <b>Qwen</b> / <b>GLM</b>；经 LiteLLM 统一接口，换模型不改业务代码</td><td>客户已有的模型服务</td><td class="c">约 1 周</td></tr>
 </table>
 <div class="cl18">
 <div class="c"><div class="h">这 张 表 的 用 意</div><div class="t">不是证明"开源也能干"，而是告诉客户：<b>任何一层都可以换</b>，你不必因为我们而被锁死。</div></div>
